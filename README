@@ -1,0 +1,74 @@
+# Mini-Slurm
+
+A lightweight workload manager inspired by Slurm, developed in C to explore low-level systems programming, workload scheduling, resource management, and distributed computing.
+
+## Project Objectives
+
+- Linux systems programming
+- Modular C software architecture
+- Job scheduling and state management
+- CPU resource allocation
+- Memory management
+- Multithreading and synchronization
+- Interprocess communication
+- Distributed worker architecture
+
+## Current Implementation
+
+- Modular scheduler and logging components
+- Automated Makefile build system
+- Automatic header dependency tracking
+- Pointer-based job interfaces
+- ARM64 assembly analysis
+- GDB debugging and memory inspection
+
+## Development Roadmap
+
+- [x] GCC compilation and linking
+- [x] Modular software architecture
+- [x] GDB and ARM64 assembly analysis
+- [x] Pass-by-value and pointer analysis
+- [ ] Job state machines
+- [ ] Priority-based job scheduling
+- [ ] CPU resource allocation
+- [ ] Dynamic memory management
+- [ ] Multithreading and synchronization
+- [ ] Interprocess communication
+- [ ] Distributed worker nodes
+- [ ] Automated testing and fault injection
+
+## Development Environment
+
+- Ubuntu Linux (ARM64)
+- GCC
+- GNU Make
+- GDB
+- GNU Binutils
+- Visual Studio Code
+
+## Build and Run
+
+```bash
+make
+./mini-slurm
+```
+
+## Clean Build
+
+```bash
+make clean
+make
+```
+
+## About
+
+This is an independent educational systems engineering project inspired by Slurm. It is not affiliated with SchedMD or the official Slurm project.
+
+
+Command	Behavior
+make	Build production application
+make test	Build and execute unit tests
+make test_scheduler	Build tests without executing
+make clean	Remove generated artifacts
+make -j4 all test	Build both targets in parallel and run tests
+make -n test	Preview commands without executing

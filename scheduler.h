@@ -1,6 +1,8 @@
 #ifndef SCHEDULER_H
 #define SCHEDULER_H
 
+#include <stdbool.h> // for boolean 
+
 typedef enum{
     JOB_PENDING     = 0,
     JOB_RUNNING     = 1,
@@ -20,5 +22,8 @@ void schedule_job(Job *job);
 //declaring the interface
 // Converting the JobState enum into human readable represention.
 const char *job_state_to_string(JobState state);
+
+// transition handler 
+bool job_transition(Job *job, JobState new_state);
 
 #endif

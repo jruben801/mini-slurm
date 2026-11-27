@@ -1,4 +1,18 @@
+# Build artifacts
 *.o
 *.d
 mini-slurm
+
+# Test
+test_scheduler
+
+# Assembly experiments
 experiments/
+
+# Debugging artifacts
+core
+core.*
+.gdb_history
+
+# Editor configuration
+.vscode/

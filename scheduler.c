@@ -2,28 +2,42 @@
 #include "scheduler.h"
 #include "logger.h"
 
-void schedule_job(Job *job) {
-    log_info("Scheduler initialized");  // Log scheduler initialization
+void schedule_job(Job *job) 
+{
+    if (job == NULL)
+    {
+        log_error("Cannot schedule a NULL job");
+        return;
+    }
 
-    // Display the job information and initial state
+    log_info("Scheduler initialized");
     printf("Scheduling job %d\n", job->id);
     printf("Priority: %d\n", job->priority);
     printf("CPUs required: %d\n", job->cpu_required);
     printf("Initial State: %s\n", job_state_to_string(job->state));
 
-    job->state = JOB_RUNNING;  // Transition the job to JOB_RUNNING
+    if (!job_transition(job, JOB_RUNNING))
+    {
+        log_error("Invalid job state transition");
+        return;
+    }
 
-    printf("State: %s\n", job_state_to_string(job->state));  // Display the updated state
+    printf("State: %s\n", job_state_to_string(job->state));
+    
+    if (!job_transition(job, JOB_COMPLETED))
+    {
+        log_error("Invalid job state transition");
+        return;
+    }
 
-    job->state = JOB_COMPLETED; // Transition the job to JOB_COMPLETED
-
-    printf("Final State: %s\n", job_state_to_string(job->state));   // Display the final state
+    printf("Final State: %s\n", job_state_to_string(job->state));
 }
 
 //Implementing the function 
 const char *job_state_to_string(JobState state)
 {
-    switch (state) {
+    switch (state) 
+    {
         case JOB_PENDING:
             return "PENDING";
         case JOB_RUNNING:
@@ -34,5 +48,42 @@ const char *job_state_to_string(JobState state)
             return "FAILED";
         default:
             return "UNKNOWN";
+    }
+}
+
+bool job_transition(Job *job, JobState new_state)
+{
+    if (job == NULL) 
+    {
+        return false;
+    }
+
+    switch (job->state) 
+    {
+        case JOB_PENDING:
+            if(new_state == JOB_RUNNING)
+            {
+                job->state = new_state;
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        case JOB_RUNNING:
+            if(new_state == JOB_COMPLETED || new_state == JOB_FAILED)
+            {
+                job->state = new_state;
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        case JOB_COMPLETED:
+        case JOB_FAILED:
+            return false;
+        default:
+            return false;
     }
 }
