@@ -1,0 +1,4 @@
+*.o
+*.d
+mini-slurm
+experiments/
