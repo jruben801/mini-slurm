@@ -8,6 +8,7 @@ test_scheduler
 
 # Assembly experiments
 experiments/
+build/
 
 # Debugging artifacts
 core
